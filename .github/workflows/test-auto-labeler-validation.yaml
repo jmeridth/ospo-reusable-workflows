@@ -1,7 +1,6 @@
 ---
-name: "Test Auto Labeler"
+name: "Validate auto-labeler issues:write"
 on:
-  # pull_request_target event is required for autolabeler to support all PRs including forks
   pull_request_target:
     types: [opened, reopened, edited, synchronize]
 permissions: {}
@@ -10,7 +9,8 @@ jobs:
     permissions:
       contents: read # Read the release-drafter config
       pull-requests: write # Apply labels to the pull request
-    uses: ./.github/workflows/auto-labeler.yaml
+      issues: write # Auto-create labels referenced in the autolabeler config
+    uses: github-community-projects/ospo-reusable-workflows/.github/workflows/auto-labeler.yaml@feat/auto-labeler-issues-write
     with:
       config-name: release-drafter.yaml
     secrets:
